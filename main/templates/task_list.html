@@ -1,0 +1,43 @@
+
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Tasks</h2>
+    <a href="{% url 'add_task' %}" class="btn btn-success">Add New Task</a>
+</div>
+
+{% if tasks %}
+<div class="table-responsive">
+<table class="table table-striped">
+    <thead class="block">
+        <tr>
+            <th>Project Name </th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Assigned To</th>
+            <th>Due Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for task in tasks %}
+        <tr>
+            <td>{{ task.project.name }}</td>
+            <td>{{ task.title }}</td>
+            <td>{{ task.description }}</td>
+            <td>{{ task.assigned_to.username }}</td>
+            <td>{{ task.due_date }}</td>
+            <td>
+                <a href="{% url 'update_task' task.id %}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="{% url 'delete_task' task.id %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<p>No tasks found. <a href="{% url 'add_task' %}">Create a task</a>.</p>
+{% endif %}
+{% endblock %}

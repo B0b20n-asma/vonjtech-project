@@ -1,0 +1,54 @@
+
+
+
+
+
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-primary">Your Projects</h2>
+    <a href="{% url 'add_project' %}" class="btn btn-success shadow-sm">
+        <i class="bi bi-plus-circle"></i> Add New Project
+    </a>
+</div>
+
+{% if projects %}
+<div class="row">
+    {% for project in projects %}
+    <div class="col-md-4">
+        <div class="card mb-4 shadow-sm border-0 h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title text-dark fw-semibold">{{ project.name }}</h5>
+                
+                <!-- Limit description to a few lines -->
+                <p class="card-text text-muted" style="max-height: 70px; overflow: hidden; text-overflow: ellipsis;">
+                    {{ project.description }}
+                </p>
+
+                <p class="text-muted small mt-auto">
+                    <i class="bi bi-calendar-event"></i>
+                    Created: {{ project.created_at|date:"M d, Y" }}
+                </p>
+
+                <div class="d-flex gap-2">
+                    <a href="{% url 'update_project' project.id %}" class="btn btn-warning btn-sm">
+                        <i class="bi bi-pencil"></i> Edit
+                    </a>
+                    <a href="{% url 'delete_project' project.id %}" class="btn btn-danger btn-sm">
+                        <i class="bi bi-trash"></i> Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-center text-muted mt-4">
+    No projects found. 
+    <a href="{% url 'add_project' %}" class="text-decoration-none fw-semibold">Create your first project</a>.
+</p>
+{% endif %}
+
+{% endblock %}

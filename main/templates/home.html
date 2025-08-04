@@ -1,0 +1,17 @@
+
+
+
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center">
+    <h1 class="mb-4">Welcome to VonjTech Project Management System</h1>
+    {% if user.is_authenticated %}
+        <p class="lead">Hello {{ user.username }}!</p>
+        <a class="btn btn-primary btn-lg m-2" href="{% url 'project_list' %}">View Projects</a>
+        <a class="btn btn-secondary btn-lg m-2" href="{% url 'task_list' %}">View Tasks</a>
+    {% else %}
+        <p class="lead">Please <a href="{% url 'login' %}">login</a> or sign up to get started.</p>
+    {% endif %}
+</div>
+{% endblock %}
